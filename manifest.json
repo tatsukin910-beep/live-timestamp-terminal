@@ -1,20 +1,2 @@
-{
-  "name": "Live Timestamp Terminal",
-  "short_name": "Timestamp",
-  "description": "JST固定のオフライン対応ライブタイムスタンプコピーツール（PC向け）",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
-  "orientation": "any",
-  "icons": [
-    {
-      "src": "icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ],
-  "categories": ["utilities", "productivity"],
-  "lang": "ja"
-}
+{"name":"Live Timestamp Terminal","short_name":"Timestamp","description":"タイムゾーンと形式を選べるオフライン対応ライブタイムスタンプツール","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#08101f","theme_color":"#08101f","orientation":"any","icons":[{"src":"icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}],"categories":["utilities","productivity"],"lang":"ja"}
+
