@@ -16,15 +16,24 @@
 - キーボード: `C` コピー、`B` 一括、`Esc` 全消去、`Ctrl + Enter` 変換、`?` ヘルプ
 - UI言語切替: 日本語 / English。言語設定はURL共有とLocal Storageに保存
 
+## 世界時刻 / World time
+
+- 「現地時刻（自動）」では端末の時計とタイムゾーンに追従します。端末側でタイムゾーンの自動設定が有効なら、旅行先で設定が切り替わったときも表示に反映されます。
+- JST・UTCのほか、ブラウザーが対応する各地域のタイムゾーンを選択できます。夏時間は指定した日時に応じて反映されます。
+- 指定日時の入力は端末の現地時刻として扱い、選択した地域の時刻へ変換します。
+- 言語の「自動」は端末の優先言語から日本語または英語を選びます。対応する優先言語がなければ、東京のタイムゾーンでは日本語、それ以外では英語を使います。位置情報の許可は不要です。
+
+Select **Local (auto)** to follow the device clock and time zone, or choose a destination time zone. Enter a date and time in your device time zone to convert it to the selected zone. **Auto** language uses device preferences and supports Japanese and English.
+
 ## URL共有
 
-現在の設定は `format`、`prefix`、`zone`、`theme` としてURLに保存できます。
+現在の設定は `format`、`prefix`、`zone`、`theme`、`lang` としてURLに保存できます。
 
 例: `?format=iso&prefix=deploy&zone=UTC&theme=dark`
 
 ## Language / 言語
 
-画面右上の言語セレクターから日本語とEnglishを切り替えられます。共有URLには `lang=ja` または `lang=en` が含まれます。
+画面右上の言語セレクターから日本語とEnglishを切り替えられます。共有URLには `lang=auto`、`lang=ja`、または `lang=en` が含まれます。
 
 ## ローカル確認
 
