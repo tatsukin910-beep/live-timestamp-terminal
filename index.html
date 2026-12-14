@@ -1,7 +1,57 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08101f"><meta name="description" content="タイムゾーンと形式を選べるオフライン対応のライブタイムスタンプツール"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><title>LIVE TIMESTAMP TERMINAL</title><meta property="og:type" content="website"><meta property="og:title" content="Live Timestamp Terminal"><meta property="og:description" content="JST・UTC・現地時刻に対応したオフラインタイムスタンプツール / Offline timestamp utility"><meta property="og:url" content="https://tatsukin910-beep.github.io/live-timestamp-terminal/"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://tatsukin910-beep.github.io/live-timestamp-terminal/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Live Timestamp Terminal","url":"https://tatsukin910-beep.github.io/live-timestamp-terminal/","applicationCategory":"UtilityApplication","operatingSystem":"Web Browser","inLanguage":["ja","en"]}</script><style>
 :root{color-scheme:dark;--bg:#08101f;--card:#111c31;--card2:#17243c;--border:#2a3b59;--text:#eef6ff;--muted:#9db0c9;--accent:#4cc9ff;--accent2:#a78bfa;--ok:#5ee39b;--danger:#fb7185;--shadow:0 24px 70px #0008;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}:root[data-theme=light]{color-scheme:light;--bg:#edf3fb;--card:#fff;--card2:#f3f7fc;--border:#c7d5e6;--text:#102038;--muted:#58708d;--accent:#087ea4;--accent2:#6d48d7;--ok:#16834d;--danger:#c72d4d;--shadow:0 24px 70px #526a8526}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:clamp(8px,3vw,36px);background:radial-gradient(circle at 15% 0,#1a477044,transparent 36%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{width:min(100%,920px);margin:auto}.terminal{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}.topbar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px clamp(16px,4vw,28px);border-bottom:1px solid var(--border)}.brand{font:700 13px var(--mono);letter-spacing:.16em;color:var(--muted)}.status{font:11px var(--mono);color:var(--ok);white-space:nowrap}.status:before{content:"●";margin-right:6px}.hero{padding:clamp(20px,5vw,36px) clamp(16px,4vw,34px) 18px}.day{color:var(--accent);font-weight:700}.date{font:700 clamp(17px,3vw,23px) var(--mono);margin:5px 0}.clock{font:800 clamp(38px,10vw,76px)/1 var(--mono);letter-spacing:-.05em;margin:8px 0 16px;text-shadow:0 0 28px #4cc9ff59}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--border);border-radius:999px;padding:5px 10px;color:var(--muted);font:11px var(--mono)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 clamp(16px,4vw,34px) 20px}.panel{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:15px}.panel.full{grid-column:1/-1}label,.legend{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:7px}.lang-select{width:auto;min-height:32px;padding:5px 8px}.control{width:100%;min-height:42px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);padding:9px 11px;outline:none}.control:focus-visible,button:focus-visible{outline:3px solid #4cc9ff73;outline-offset:2px}.row{display:flex;gap:9px;align-items:end}.row>*{flex:1}.hint{font:11px var(--mono);color:var(--muted);margin-top:7px}.preview{margin-top:10px;border-left:3px solid var(--accent);padding:11px 12px;background:var(--bg);border-radius:7px;color:var(--accent);font:13px/1.55 var(--mono);overflow-wrap:anywhere;min-height:44px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.btn{min-height:42px;border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);background:var(--card2);font-weight:700}.btn.primary{background:var(--accent);border-color:var(--accent);color:#06111c}.btn.small{min-height:34px;padding:6px 9px;font-size:12px}.btn.danger{color:var(--danger)}.section-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}.section-title h2{font-size:13px;margin:0;letter-spacing:.05em}.history{list-style:none;padding:0;margin:0;max-height:310px;overflow:auto}.history li{display:grid;grid-template-columns:1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--border)}.history li:last-child{border-bottom:0}.history-main{min-width:0}.history-text{font:12px/1.5 var(--mono);overflow-wrap:anywhere}.history-meta{font:11px var(--mono);color:var(--muted);margin-top:4px}.history-actions{display:flex;gap:5px;align-items:center}.empty{color:var(--muted);font-size:13px;margin:10px 0}.toast{min-height:20px;color:var(--ok);font:700 12px var(--mono)}.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px clamp(16px,4vw,34px);border-top:1px solid var(--border);color:var(--muted);font:11px var(--mono)}.hidden{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:620px){.grid{grid-template-columns:1fr;gap:10px}.panel.full{grid-column:auto}.history li{grid-template-columns:1fr}.history-actions{justify-content:flex-end}.clock{font-size:clamp(36px,14vw,62px)}}
 .topbar{flex-wrap:wrap}.topbar .lang-select{width:auto;max-width:100%}.row>*{min-width:0}.panel{min-width:0}.hint{overflow-wrap:anywhere}
-</style></head><body><main class="shell" aria-labelledby="app-title"><section class="terminal"><header class="topbar"><h1 id="app-title" class="brand">LIVE TIMESTAMP TERMINAL</h1><div class="status">OFFLINE READY</div><select id="lang-select" class="control lang-select" aria-label="Language / 言語"><option value="auto">自動 / Auto</option><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select></header><section class="hero"><div class="day" id="display-day">---</div><div class="date" id="display-date">---</div><div class="clock" id="display-time">00:00:00</div><div class="chips"><span class="chip" id="zone-chip">Asia/Tokyo · UTC+09:00</span><span class="chip" id="session-chip">SESSION 00:00:00 · 0</span></div></section><section class="grid"><div class="panel"><label for="zone-select">タイムゾーン / TIME ZONE</label><select class="control" id="zone-select" aria-describedby="zone-hint"><option value="local">現地時刻（自動） / Local (auto)</option><option value="Asia/Tokyo">JST · Asia/Tokyo</option><option value="UTC">UTC</option></select><p class="hint" id="zone-hint">JST固定モード</p></div><div class="panel"><label for="theme-select">テーマ / THEME</label><select class="control" id="theme-select"><option value="dark">ダーク · Terminal</option><option value="light">ライト · Paper</option><option value="system">端末設定に合わせる</option></select><div class="actions"><button class="btn small" id="share-btn" type="button">共有URL</button><button class="btn small hidden" id="install-btn" type="button">アプリをインストール</button></div></div><div class="panel full"><label for="format-select">出力フォーマット / FORMAT</label><select class="control" id="format-select"><option value="custom24">24-hour</option><option value="custom">12h</option><option value="long">Long</option><option value="us">US</option><option value="iso">ISO 8601</option><option value="datetime">DateTime</option><option value="japanese">Japanese</option><option value="unix">Unix seconds</option></select><div class="row"><div><label for="prefix-input">Prefix</label><input class="control" id="prefix-input" maxlength="60" placeholder="例: SLEEP Time" autocomplete="off"></div><div><span class="legend">直近の記録</span><div class="hint" id="delta-line">LAST + --:--:--</div></div></div><div class="preview" id="live-preview">---</div><div class="actions"><button class="btn primary" id="copy-btn" type="button">現在時刻をコピー (C)</button><button class="btn" id="bundle-btn" type="button">JP + ISO + Unix (B)</button></div></div><div class="panel full"><div class="section-title"><h2>日時を指定して変換 / CONVERT</h2><span class="hint">Ctrl + Enter</span></div><div class="row"><div><label for="date-input" id="date-label">日時（端末の現地時刻）</label><input class="control" id="date-input" type="datetime-local" step="1"></div><button class="btn primary" id="convert-btn" type="button">指定日時を表示</button></div><div class="preview" id="converted-preview">日時を選択してください</div></div><div class="panel full"><div class="section-title"><h2>履歴 / HISTORY <span id="hist-count">0</span>/20</h2><div><button class="btn small" id="export-btn" type="button">TXT保存</button> <button class="btn small danger" id="clear-btn" type="button">全消去</button></div></div><div class="toast" id="status-toast" role="status" aria-live="polite"></div><ul class="history" id="history-list"></ul><p class="empty" id="history-empty">まだ記録がありません。C またはボタンで保存できます。</p></div></section><footer class="footer"><span>PWA · LOCAL STORAGE · OFFLINE</span><span>C コピー / B 一括 / Esc 消去 / ? ヘルプ</span></footer></section></main><textarea id="fallback" class="sr-only" readonly aria-hidden="true"></textarea>
+
+#world-title{font-size:1rem;margin:0 0 12px}
+.world-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.world-results{margin:8px 0 12px;max-height:none}
+.world-results .history-actions{flex-wrap:wrap}
+#world-text{resize:vertical;font-family:var(--mono)}
+#world-link{margin-bottom:4px}
+.world-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.world-actions button:disabled{opacity:.55;cursor:default}
+#world-status{min-height:1.4em}
+.support-bubble{margin-left:auto;color:var(--text);max-width:100%}
+.support-bubble summary{cursor:pointer;padding:8px 12px;border:1px solid var(--border);border-radius:999px}
+.support-content{background:var(--bg);border:1px solid var(--border);border-radius:12px;margin-top:8px;padding:12px;text-align:center}
+.support-content form{display:inline-grid;justify-items:center;gap:.5rem}
+.support-content span{font-size:.75rem}
+.support-content img{max-width:100%}
+.pp-AQSBMHKVYJ3LC{text-align:center;border:0;border-radius:.25rem;min-width:min(11.625rem,100%);max-width:100%;padding:0 1rem;height:2.625rem;font-weight:bold;background:#FFD140;color:#000;font-family:"Helvetica Neue",Arial,sans-serif;font-size:1rem;cursor:pointer}
+@media(max-width:620px){.world-fields{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main class="shell" aria-labelledby="app-title"><section class="terminal"><header class="topbar"><h1 id="app-title" class="brand">LIVE TIMESTAMP TERMINAL</h1><div class="status">OFFLINE READY</div><select id="lang-select" class="control lang-select" aria-label="Language / 言語"><option value="auto">自動 / Auto</option><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option></select></header><section class="hero"><div class="day" id="display-day">---</div><div class="date" id="display-date">---</div><div class="clock" id="display-time">00:00:00</div><div class="chips"><span class="chip" id="zone-chip">Asia/Tokyo · UTC+09:00</span><span class="chip" id="session-chip">SESSION 00:00:00 · 0</span></div></section><section class="grid"><div class="panel"><label for="zone-select">タイムゾーン / TIME ZONE</label><select class="control" id="zone-select" aria-describedby="zone-hint"><option value="local">現地時刻（自動） / Local (auto)</option><option value="Asia/Tokyo">JST · Asia/Tokyo</option><option value="UTC">UTC</option></select><p class="hint" id="zone-hint">JST固定モード</p></div><div class="panel"><label for="theme-select">テーマ / THEME</label><select class="control" id="theme-select"><option value="dark">ダーク · Terminal</option><option value="light">ライト · Paper</option><option value="system">端末設定に合わせる</option></select><div class="actions"><button class="btn small" id="share-btn" type="button">共有URL</button><button class="btn small hidden" id="install-btn" type="button">アプリをインストール</button></div></div><div class="panel full"><label for="format-select">出力フォーマット / FORMAT</label><select class="control" id="format-select"><option value="custom24">24-hour</option><option value="custom">12h</option><option value="long">Long</option><option value="us">US</option><option value="iso">ISO 8601</option><option value="datetime">DateTime</option><option value="japanese">Japanese</option><option value="unix">Unix seconds</option></select><div class="row"><div><label for="prefix-input">Prefix</label><input class="control" id="prefix-input" maxlength="60" placeholder="例: SLEEP Time" autocomplete="off"></div><div><span class="legend">直近の記録</span><div class="hint" id="delta-line">LAST + --:--:--</div></div></div><div class="preview" id="live-preview">---</div><div class="actions"><button class="btn primary" id="copy-btn" type="button">現在時刻をコピー (C)</button><button class="btn" id="bundle-btn" type="button">JP + ISO + Unix (B)</button></div></div><div class="panel full"><div class="section-title"><h2>日時を指定して変換 / CONVERT</h2><span class="hint">Ctrl + Enter</span></div><div class="row"><div><label for="date-input" id="date-label">日時（端末の現地時刻）</label><input class="control" id="date-input" type="datetime-local" step="1"></div><button class="btn primary" id="convert-btn" type="button">指定日時を表示</button></div><div class="preview" id="converted-preview">日時を選択してください</div></div>
+<section class="panel full" id="world-compare" aria-labelledby="world-title">
+  <h2 id="world-title" data-en="Compare world times">世界の時刻を比較</h2>
+  <div class="world-fields">
+    <div><label for="world-date" data-en="Date and time">日時</label><input id="world-date" aria-describedby="world-status" class="control" type="datetime-local" min="1900-01-01T00:00" max="9999-12-31T23:59:59" step="1"></div>
+    <div><label for="world-source" data-en="Input time zone">入力元のタイムゾーン</label><select id="world-source" class="control"></select></div>
+    <div><label for="world-target" data-en="Add a destination">比較先を追加</label><select id="world-target" class="control"></select></div>
+    <button id="world-add" class="btn" type="button" data-en="Add city">都市を追加</button>
+  </div>
+  <p id="world-status" class="hint" role="status"></p>
+  <ul id="world-results" class="history world-results"></ul>
+  <label for="world-text" data-en="Copyable text">貼り付け用テキスト</label>
+  <textarea id="world-text" class="control" rows="4" readonly spellcheck="false"></textarea>
+  <label for="world-link" data-en="Shareable address">共有URL</label>
+  <input id="world-link" class="control" type="url" readonly>
+  <div class="world-actions">
+    <button id="world-copy" class="btn primary" type="button" data-en="Copy all">まとめてコピー</button>
+    <button id="world-txt" class="btn" type="button" data-en="Save TXT">TXT保存</button>
+    <button id="world-share" class="btn" type="button" data-en="Copy URL">URLをコピー</button>
+  </div>
+</section>
+<div class="panel full"><div class="section-title"><h2>履歴 / HISTORY <span id="hist-count">0</span>/20</h2><div><button class="btn small" id="export-btn" type="button">TXT保存</button> <button class="btn small danger" id="clear-btn" type="button">全消去</button></div></div><div class="toast" id="status-toast" role="status" aria-live="polite"></div><ul class="history" id="history-list"></ul><p class="empty" id="history-empty">まだ記録がありません。C またはボタンで保存できます。</p></div></section><footer class="footer"><span>PWA · LOCAL STORAGE · OFFLINE</span><span>C コピー / B 一括 / Esc 消去 / ? ヘルプ</span>
+<details class="support-bubble">
+  <summary data-en="Support this app">このアプリを応援</summary>
+  <div class="support-content">
+    <form action="https://www.paypal.com/ncp/payment/AQSBMHKVYJ3LC" method="post" target="_blank" rel="noopener">
+      <input class="pp-AQSBMHKVYJ3LC" type="submit" value="あなたのおかげ">
+      <img src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg" alt="Payment cards" loading="lazy">
+      <span>Powered by <img src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg" alt="PayPal" loading="lazy" style="height:.875rem;vertical-align:middle"></span>
+    </form>
+  </div>
+</details>
+</footer></section></main><textarea id="fallback" class="sr-only" readonly aria-hidden="true"></textarea>
 <script>
 (()=>{"use strict";const $=id=>document.getElementById(id),e={day:$("display-day"),date:$("display-date"),time:$("display-time"),zone:$("zone-select"),lang:$("lang-select"),zoneChip:$("zone-chip"),zoneHint:$("zone-hint"),theme:$("theme-select"),format:$("format-select"),prefix:$("prefix-input"),preview:$("live-preview"),converted:$("converted-preview"),dateInput:$("date-input"),list:$("history-list"),empty:$("history-empty"),count:$("hist-count"),delta:$("delta-line"),session:$("session-chip"),toast:$("status-toast"),fallback:$("fallback"),install:$("install-btn")},months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],longMonths=["January","February","March","April","May","June","July","August","September","October","November","December"],days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],daysJ=["日","月","火","水","木","金","土"],valid={custom24:1,custom:1,long:1,us:1,iso:1,datetime:1,japanese:1,unix:1};let history=[],lastKey="",start=Date.now(),timer,prompt;const pad=n=>String(n).padStart(2,"0"),duration=ms=>{let s=Math.max(0,Math.floor(ms/1000));return `${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};
 const fallbackZones = [
@@ -96,8 +146,210 @@ function wallTime(j) {
     "T" + j.h24 + ":" + j.min + ":" + j.sec;
 }
 
-function format(j,t=e.format.value){if(t==="custom")return`${j.dn}-${months[j.mi]}-${j.year} — ${j.h12}:${j.min}:${j.sec} ${j.ampm} (${j.zone}, UTC${j.offset})`;if(t==="custom24")return`${j.dn}-${months[j.mi]}-${j.year} — ${j.h24}:${j.min}:${j.sec} (${j.zone}, UTC${j.offset})`;if(t==="long")return`${j.day} ${longMonths[j.mi]} ${j.year} — ${j.h12}:${j.min}:${j.sec} ${j.ampm} ${j.zone}`;if(t==="us")return`${longMonths[j.mi]} ${j.day}, ${j.year} — ${j.h12}:${j.min}:${j.sec} ${j.ampm} (${j.zone})`;if(t==="iso")return wallTime(j)+j.offset.slice(0,6);if(t==="datetime")return`${j.year}-${j.mn}-${j.dn} ${j.h24}:${j.min}:${j.sec} ${j.zone}`;if(t==="japanese")return`${j.year}年${j.mn}月${j.dn}日(${daysJ[j.wd]}) ${j.h24}時${j.min}分${j.sec}秒`;return String(j.epoch)}function pref(t){let p=e.prefix.value.trim();return p?`${p} ${t}`:t}function bundle(j){return[pref(format(j,"japanese")),format(j,"iso"),format(j,"unix")].join("\n")}function toast(t){e.toast.textContent=t;clearTimeout(timer);timer=setTimeout(()=>e.toast.textContent="",2200)}async function copy(t){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(t);else{e.fallback.value=t;e.fallback.classList.remove("sr-only");e.fallback.select();document.execCommand("copy");e.fallback.classList.add("sr-only")}toast("COPIED · クリップボードにコピーしました")}catch{toast("コピーできませんでした")}}function save(){localStorage.setItem("ltt.history.v3",JSON.stringify(history));localStorage.setItem("ltt.zone.v1",e.zone.value);localStorage.setItem("ltt.format.v3",e.format.value);localStorage.setItem("ltt.prefix.v3",e.prefix.value)}function render(){e.list.replaceChildren();e.count.textContent=history.length;e.empty.classList.toggle("hidden",history.length>0);history.forEach((h,i)=>{let li=document.createElement("li"),main=document.createElement("div"),text=document.createElement("div"),meta=document.createElement("div"),actions=document.createElement("div");main.className="history-main";text.className="history-text";meta.className="history-meta";actions.className="history-actions";text.textContent=h.primary;meta.textContent=`${h.zone} · ${new Date(h.ms).toLocaleString()}${h.gap?" · "+h.gap:""}`;main.append(text,meta);[["再コピー","copy"],["編集","edit"],["削除","delete"]].forEach(([label,act])=>{let b=document.createElement("button");b.className="btn small";b.type="button";b.textContent=label;b.setAttribute("aria-label",`${label}: ${h.primary}`);b.onclick=()=>{if(act==="copy")copy(h.copyText);if(act==="edit")edit(i);if(act==="delete"){history.splice(i,1);save();render();toast("DELETED")}};actions.append(b)});li.append(main,actions);e.list.append(li)})}function edit(i){let h=history[i];e.prefix.value=h.prefix||"";e.format.value=h.format||"custom24";selectZone(h.zoneValue==="local" ? h.zone : h.zoneValue)||selectZone("Asia/Tokyo");e.dateInput.value=wallTime(parts(new Date(h.ms),deviceZone()));lastKey="";update();convert();e.dateInput.focus();toast("編集内容を読み込みました")}function update(){let j=parts(),k=`${j.year}${j.mn}${j.dn}${j.h24}${j.min}${j.sec}${e.zone.value}${j.zone}${j.offset}${uiLanguage()}`;if(k!==lastKey){lastKey=k;e.day.textContent=uiLanguage()==="ja"?daysJ[j.wd]+"曜日":days[j.wd];e.date.textContent=`${j.dn}-${months[j.mi]}-${j.year}`;e.time.textContent=`${j.h24}:${j.min}:${j.sec}`;e.preview.textContent=pref(format(j));e.zoneChip.textContent=`${j.zone} · UTC${j.offset}`;e.zoneHint.textContent=e.zone.value==="local"?(uiLanguage()==="ja"?"端末のタイムゾーンに自動追従":"Follows your device time zone"):(uiLanguage()==="ja"?"表示先: ":"Display zone: ")+j.zone}e.delta.textContent=history[0]?`LAST +${duration(Date.now()-history[0].ms)}`:"LAST + --:--:--";e.session.textContent=`SESSION ${duration(Date.now()-start)} · ${history.length}`}function capture(kind="single",date=new Date()){let j=parts(date),primary=pref(format(j)),copyText=kind==="bundle"?bundle(j):primary;history.unshift({ms:j.ms,primary,copyText,format:e.format.value,prefix:e.prefix.value,zoneValue:e.zone.value,zone:j.zone,gap:history[0]?`+${duration(j.ms-history[0].ms)}`:"+00:00:00"});history=history.slice(0,20);save();render();copy(copyText)}function convert(){let raw=e.dateInput.value;if(!raw)return;let d=new Date(raw);if(Number.isNaN(d.getTime()))return toast("日時が正しくありません");e.converted.textContent=pref(format(parts(d)))}function load(){try{let q=new URLSearchParams(location.search),saved=JSON.parse(localStorage.getItem("ltt.history.v3")||"[]");history=Array.isArray(saved)?saved.slice(0,20):[];selectZone(q.get("zone"))||selectZone(localStorage.getItem("ltt.zone.v1"));let f=q.get("format")||localStorage.getItem("ltt.format.v3");if(valid[f])e.format.value=f;let p=q.has("prefix")?q.get("prefix"):localStorage.getItem("ltt.prefix.v3");if(p!==null)e.prefix.value=p;let t=q.get("theme")||localStorage.getItem("ltt.theme.v1")||"dark";e.theme.value=t;const languages=["auto","ja","en"];e.lang.value=[q.get("lang"),localStorage.getItem("ltt.lang.v1"),"auto"].find(value=>languages.includes(value));applyTheme(t)}catch{}}function applyTheme(t){let a=t==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;document.documentElement.dataset.theme=a;localStorage.setItem("ltt.theme.v1",t)}function share(){let u=new URL(location.href);u.search=new URLSearchParams({format:e.format.value,prefix:e.prefix.value,zone:e.zone.value,theme:e.theme.value,lang:e.lang.value});copy(u.href)}function applyLang(){let en=uiLanguage()==="en";document.documentElement.lang=en?"en":"ja";$("copy-btn").textContent=en?"Copy current time (C)":"現在時刻をコピー (C)";$("bundle-btn").textContent="JP + ISO + Unix (B)";$("convert-btn").textContent=en?"Show converted time":"指定日時を表示";$("export-btn").textContent=en?"Save TXT":"TXT保存";$("clear-btn").textContent=en?"Clear all":"全消去";$("share-btn").textContent=en?"Share URL":"共有URL";$("history-empty").textContent=en?"No captures yet. Press C or use the button.":"まだ記録がありません。C またはボタンで保存できます。";$("date-label").textContent=en?"Date and time (device local time)":"日時（端末の現地時刻）";lastKey="";update()}$("copy-btn").onclick=()=>capture();$("bundle-btn").onclick=()=>capture("bundle");$("convert-btn").onclick=convert;$("clear-btn").onclick=()=>{if(history.length&&!confirm("履歴をすべて削除しますか？"))return;history=[];save();render();toast("CLEARED")};$("export-btn").onclick=()=>{if(!history.length)return toast("履歴がありません");let b=new Blob([history.map(h=>`${h.gap}\t${h.primary}`).join("\n")],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="timestamp-history.txt";a.click()};$("share-btn").onclick=share;e.zone.onchange=()=>{lastKey="";save();update();convert()};e.format.onchange=()=>{lastKey="";save();update();convert()};e.prefix.oninput=()=>{lastKey="";save();update();convert()};e.theme.onchange=()=>applyTheme(e.theme.value);e.lang.onchange=()=>{applyLang();try{localStorage.setItem("ltt.lang.v1",e.lang.value)}catch{}};
+function format(j,t=e.format.value){if(t==="custom")return`${j.dn}-${months[j.mi]}-${j.year} — ${j.h12}:${j.min}:${j.sec} ${j.ampm} (${j.zone}, UTC${j.offset})`;if(t==="custom24")return`${j.dn}-${months[j.mi]}-${j.year} — ${j.h24}:${j.min}:${j.sec} (${j.zone}, UTC${j.offset})`;if(t==="long")return`${j.day} ${longMonths[j.mi]} ${j.year} — ${j.h12}:${j.min}:${j.sec} ${j.ampm} ${j.zone}`;if(t==="us")return`${longMonths[j.mi]} ${j.day}, ${j.year} — ${j.h12}:${j.min}:${j.sec} ${j.ampm} (${j.zone})`;if(t==="iso")return wallTime(j)+j.offset.slice(0,6);if(t==="datetime")return`${j.year}-${j.mn}-${j.dn} ${j.h24}:${j.min}:${j.sec} ${j.zone}`;if(t==="japanese")return`${j.year}年${j.mn}月${j.dn}日(${daysJ[j.wd]}) ${j.h24}時${j.min}分${j.sec}秒`;return String(j.epoch)}function pref(t){let p=e.prefix.value.trim();return p?`${p} ${t}`:t}function bundle(j){return[pref(format(j,"japanese")),format(j,"iso"),format(j,"unix")].join("\n")}function toast(t){e.toast.textContent=t;clearTimeout(timer);timer=setTimeout(()=>e.toast.textContent="",2200)}async function copy(t){try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(t);else{e.fallback.value=t;e.fallback.classList.remove("sr-only");e.fallback.select();const copied=document.execCommand("copy");e.fallback.classList.add("sr-only");if(!copied)throw new Error("Copy failed")}toast("COPIED · クリップボードにコピーしました");return true}catch{e.fallback.classList.add("sr-only");toast("コピーできませんでした");return false}}function save(){localStorage.setItem("ltt.history.v3",JSON.stringify(history));localStorage.setItem("ltt.zone.v1",e.zone.value);localStorage.setItem("ltt.format.v3",e.format.value);localStorage.setItem("ltt.prefix.v3",e.prefix.value)}function render(){e.list.replaceChildren();e.count.textContent=history.length;e.empty.classList.toggle("hidden",history.length>0);history.forEach((h,i)=>{let li=document.createElement("li"),main=document.createElement("div"),text=document.createElement("div"),meta=document.createElement("div"),actions=document.createElement("div");main.className="history-main";text.className="history-text";meta.className="history-meta";actions.className="history-actions";text.textContent=h.primary;meta.textContent=`${h.zone} · ${new Date(h.ms).toLocaleString()}${h.gap?" · "+h.gap:""}`;main.append(text,meta);[["再コピー","copy"],["編集","edit"],["削除","delete"]].forEach(([label,act])=>{let b=document.createElement("button");b.className="btn small";b.type="button";b.textContent=label;b.setAttribute("aria-label",`${label}: ${h.primary}`);b.onclick=()=>{if(act==="copy")copy(h.copyText);if(act==="edit")edit(i);if(act==="delete"){history.splice(i,1);save();render();toast("DELETED")}};actions.append(b)});li.append(main,actions);e.list.append(li)})}function edit(i){let h=history[i];e.prefix.value=h.prefix||"";e.format.value=h.format||"custom24";selectZone(h.zoneValue==="local" ? h.zone : h.zoneValue)||selectZone("Asia/Tokyo");e.dateInput.value=wallTime(parts(new Date(h.ms),deviceZone()));lastKey="";update();convert();e.dateInput.focus();toast("編集内容を読み込みました")}function update(){let j=parts(),k=`${j.year}${j.mn}${j.dn}${j.h24}${j.min}${j.sec}${e.zone.value}${j.zone}${j.offset}${uiLanguage()}`;if(k!==lastKey){lastKey=k;e.day.textContent=uiLanguage()==="ja"?daysJ[j.wd]+"曜日":days[j.wd];e.date.textContent=`${j.dn}-${months[j.mi]}-${j.year}`;e.time.textContent=`${j.h24}:${j.min}:${j.sec}`;e.preview.textContent=pref(format(j));e.zoneChip.textContent=`${j.zone} · UTC${j.offset}`;e.zoneHint.textContent=e.zone.value==="local"?(uiLanguage()==="ja"?"端末のタイムゾーンに自動追従":"Follows your device time zone"):(uiLanguage()==="ja"?"表示先: ":"Display zone: ")+j.zone}e.delta.textContent=history[0]?`LAST +${duration(Date.now()-history[0].ms)}`:"LAST + --:--:--";e.session.textContent=`SESSION ${duration(Date.now()-start)} · ${history.length}`}function capture(kind="single",date=new Date()){let j=parts(date),primary=pref(format(j)),copyText=kind==="bundle"?bundle(j):primary;history.unshift({ms:j.ms,primary,copyText,format:e.format.value,prefix:e.prefix.value,zoneValue:e.zone.value,zone:j.zone,gap:history[0]?`+${duration(j.ms-history[0].ms)}`:"+00:00:00"});history=history.slice(0,20);save();render();copy(copyText)}function convert(){let raw=e.dateInput.value;if(!raw)return;let d=new Date(raw);if(Number.isNaN(d.getTime()))return toast("日時が正しくありません");e.converted.textContent=pref(format(parts(d)))}function load(){try{let q=new URLSearchParams(location.search),saved=JSON.parse(localStorage.getItem("ltt.history.v3")||"[]");history=Array.isArray(saved)?saved.slice(0,20):[];selectZone(q.get("zone"))||selectZone(localStorage.getItem("ltt.zone.v1"));let f=q.get("format")||localStorage.getItem("ltt.format.v3");if(valid[f])e.format.value=f;let p=q.has("prefix")?q.get("prefix"):localStorage.getItem("ltt.prefix.v3");if(p!==null)e.prefix.value=p;let t=q.get("theme")||localStorage.getItem("ltt.theme.v1")||"dark";e.theme.value=t;const languages=["auto","ja","en"];e.lang.value=[q.get("lang"),localStorage.getItem("ltt.lang.v1"),"auto"].find(value=>languages.includes(value));applyTheme(t)}catch{}}function applyTheme(t){let a=t==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t;document.documentElement.dataset.theme=a;localStorage.setItem("ltt.theme.v1",t)}function share(){let u=new URL(location.href);u.search=new URLSearchParams({format:e.format.value,prefix:e.prefix.value,zone:e.zone.value,theme:e.theme.value,lang:e.lang.value});copy(u.href)}function applyLang(){let en=uiLanguage()==="en";document.documentElement.lang=en?"en":"ja";$("copy-btn").textContent=en?"Copy current time (C)":"現在時刻をコピー (C)";$("bundle-btn").textContent="JP + ISO + Unix (B)";$("convert-btn").textContent=en?"Show converted time":"指定日時を表示";$("export-btn").textContent=en?"Save TXT":"TXT保存";$("clear-btn").textContent=en?"Clear all":"全消去";$("share-btn").textContent=en?"Share URL":"共有URL";$("history-empty").textContent=en?"No captures yet. Press C or use the button.":"まだ記録がありません。C またはボタンで保存できます。";$("date-label").textContent=en?"Date and time (device local time)":"日時（端末の現地時刻）";lastKey="";update();updateWorldLanguage()}$("copy-btn").onclick=()=>capture();$("bundle-btn").onclick=()=>capture("bundle");$("convert-btn").onclick=convert;$("clear-btn").onclick=()=>{if(history.length&&!confirm("履歴をすべて削除しますか？"))return;history=[];save();render();toast("CLEARED")};$("export-btn").onclick=()=>{if(!history.length)return toast("履歴がありません");let b=new Blob([history.map(h=>`${h.gap}\t${h.primary}`).join("\n")],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="timestamp-history.txt";a.click()};$("share-btn").onclick=share;e.zone.onchange=()=>{lastKey="";save();update();convert()};e.format.onchange=()=>{lastKey="";save();update();convert()};e.prefix.oninput=()=>{lastKey="";save();update();convert()};e.theme.onchange=()=>applyTheme(e.theme.value);e.lang.onchange=()=>{applyLang();try{localStorage.setItem("ltt.lang.v1",e.lang.value)}catch{}};
 window.addEventListener("languagechange",applyLang);
-window.addEventListener("focus",()=>{applyLang();if(e.dateInput.value)convert()});document.addEventListener("keydown",x=>{let tag=x.target?.tagName;if(x.key==="Escape")return $("clear-btn").click();if((tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")&&!(x.ctrlKey&&x.key==="Enter"))return;if(x.ctrlKey&&x.key==="Enter"){x.preventDefault();return convert()}if(!x.ctrlKey&&(x.key==="c"||x.key==="C")){x.preventDefault();capture()}if(!x.ctrlKey&&(x.key==="b"||x.key==="B")){x.preventDefault();capture("bundle")}if(x.key==="?"){x.preventDefault();toast("C コピー · B 一括 · Esc 全消去 · Ctrl+Enter 変換")}});populateZones();load();render();applyLang();setInterval(update,1000);window.addEventListener("beforeinstallprompt",x=>{x.preventDefault();prompt=x;e.install.classList.remove("hidden")});e.install.onclick=async()=>{if(!prompt)return;prompt.prompt();await prompt.userChoice;prompt=null;e.install.classList.add("hidden")}})();
+window.addEventListener("focus",()=>{applyLang();if(e.dateInput.value)convert()});document.addEventListener("keydown",x=>{let tag=x.target?.tagName;if(x.key==="Escape")return $("clear-btn").click();if((tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")&&!(x.ctrlKey&&x.key==="Enter"))return;if(x.ctrlKey&&x.key==="Enter"){x.preventDefault();return convert()}if(!x.ctrlKey&&(x.key==="c"||x.key==="C")){x.preventDefault();capture()}if(!x.ctrlKey&&(x.key==="b"||x.key==="B")){x.preventDefault();capture("bundle")}if(x.key==="?"){x.preventDefault();toast("C コピー · B 一括 · Esc 全消去 · Ctrl+Enter 変換")}});
+const world = {
+  date: $("world-date"), source: $("world-source"), target: $("world-target"),
+  add: $("world-add"), results: $("world-results"), status: $("world-status"),
+  output: $("world-text"), link: $("world-link"), copy: $("world-copy"),
+  txt: $("world-txt"), share: $("world-share")
+};
+const worldNames = {
+  "Asia/Tokyo": ["東京（日本）", "Tokyo, Japan"],
+  "Europe/London": ["ロンドン（イギリス）", "London, UK"],
+  "America/New_York": ["ニューヨーク（米国）", "New York, US"],
+  "UTC": ["協定世界時（UTC）", "Coordinated Universal Time (UTC)"]
+};
+const worldZones = new Set();
+const worldLabels = new Map();
+const maxWorldCities = 20;
+let destinations = ["Asia/Tokyo", "Europe/London", "America/New_York"];
+
+function translate(ja, en) {
+  return uiLanguage() === "en" ? en : ja;
+}
+
+function cityName(zoneId) {
+  const names = worldNames[zoneId];
+  return names ? translate(...names) : zoneId.replaceAll("_", " ");
+}
+
+function worldOption(select, value, label) {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = label;
+  select.append(option);
+  return option;
+}
+
+function registerWorldZone(value) {
+  if (worldZones.has(value)) return true;
+  if (!value || value.length > 100 || !/^[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)*$/.test(value)) return false;
+  try { new Intl.DateTimeFormat("en", { timeZone: value }); } catch { return false; }
+  worldZones.add(value);
+  worldLabels.set(value, [
+    worldOption(world.source, value, cityName(value)),
+    worldOption(world.target, value, cityName(value))
+  ]);
+  return true;
+}
+
+function resolveWorldInstant(raw, source) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(raw)) return null;
+  const normalized = raw.length === 16 ? raw + ":00" : raw;
+  const nominal = new Date(normalized + "Z");
+  if (Number(raw.slice(0, 4)) < 1900 || !Number.isFinite(+nominal) || nominal.toISOString().slice(0, 19) !== normalized) return null;
+  if (globalThis.Temporal?.ZonedDateTime) {
+    try {
+      return new Date(Temporal.ZonedDateTime.from(normalized + "[" + source + "]", {
+        disambiguation: "reject"
+      }).epochMilliseconds);
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      return null;
+    }
+  }
+
+  // Round-trip candidate offsets on either side of a clock change.
+  const offsets = new Set([-48, -24, 0, 24, 48].map(hours =>
+    parts(new Date(+nominal + hours * 3600000), source).offset
+  ));
+  const matches = new Set();
+  for (const offset of offsets) {
+    const match = /^([+-])(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(offset);
+    if (!match) continue;
+    const [, sign, hours, minutes, seconds = "0"] = match;
+    const adjustment = (Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds)) * 1000;
+    const candidate = new Date(+nominal - (sign === "-" ? -adjustment : adjustment));
+    if (wallTime(parts(candidate, source)) === normalized) matches.add(+candidate);
+  }
+  return matches.size === 1 ? new Date(matches.values().next().value) : null;
+}
+
+function comparisonLink(date, source) {
+  const url = new URL(location.href);
+  url.search = new URLSearchParams({
+    compare: wallTime(parts(date, source)),
+    from: source,
+    cities: destinations.join(","),
+    lang: e.lang.value
+  });
+  url.hash = "world-compare";
+  return url.href;
+}
+
+async function copyWorldText(value) {
+  const success = await copy(value);
+  world.status.textContent = success
+    ? translate("コピーしました。", "Copied.")
+    : translate("コピーできませんでした。表示されたテキストを選択してコピーしてください。", "Select and copy the displayed text manually.");
+}
+
+function worldButton(label, action, accessibleName) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "btn small";
+  button.textContent = label;
+  if (accessibleName) button.setAttribute("aria-label", accessibleName);
+  button.onclick = action;
+  return button;
+}
+
+function renderWorld() {
+  const source = world.source.value === "local" ? deviceZone() : world.source.value;
+  const date = world.date.value ? resolveWorldInstant(world.date.value, source) : null;
+  const rows = [];
+  const lines = [];
+  for (const destination of destinations) {
+    const item = document.createElement("li");
+    const title = document.createElement("div");
+    const controls = document.createElement("div");
+    controls.className = "history-actions";
+    const name = cityName(destination);
+    const timestamp = date ? parts(date, destination) : null;
+    const caption = timestamp ? wallTime(timestamp).replace("T", " ") + " UTC" + timestamp.offset : "";
+    const line = caption ? name + " — " + caption : name;
+    title.className = "history-text";
+    title.textContent = line;
+    if (date) {
+      lines.push(line);
+      controls.append(worldButton(translate("コピー", "Copy"), () => copyWorldText(line), translate("コピー: ", "Copy: ") + name));
+    }
+    controls.append(worldButton(translate("外す", "Remove"), () => {
+      destinations = destinations.filter(value => value !== destination);
+      renderWorld();
+      world.target.focus();
+    }, translate("比較から外す: ", "Remove: ") + name));
+    item.append(title, controls);
+    rows.push(item);
+  }
+  world.results.replaceChildren(...rows);
+  world.output.value = lines.join("\n");
+  world.link.value = lines.length ? comparisonLink(date, source) : "";
+  for (const button of [world.copy, world.txt, world.share]) button.disabled = !lines.length;
+  world.add.disabled = destinations.length >= maxWorldCities;
+  world.date.setAttribute("aria-invalid", String(Boolean(world.date.value && !date)));
+  world.status.textContent = !world.date.value
+    ? translate("比較する日時を入力してください。", "Enter a date and time to compare.")
+    : !date
+      ? translate("日時を確定できません。夏時間の切替で重複・欠落する場合は、別の時刻かUTCを指定してください。", "This time is invalid, repeated, or skipped. Choose another time or enter it in UTC.")
+      : !destinations.length
+        ? translate("比較する都市を追加してください。", "Add a city to compare.")
+        : "";
+}
+
+function updateWorldLanguage() {
+  const english = uiLanguage() === "en";
+  for (const node of document.querySelectorAll("[data-en]")) {
+    node.textContent = english ? node.dataset.en : node.dataset.ja;
+  }
+  world.source.options[0].textContent = translate("端末の現地時刻", "Device local time");
+  for (const [value, options] of worldLabels) for (const option of options) option.textContent = cityName(value);
+  renderWorld();
+}
+
+function setupWorld() {
+  for (const node of document.querySelectorAll("[data-en]")) node.dataset.ja = node.textContent;
+  worldOption(world.source, "local", "端末の現地時刻");
+  for (const value of [...destinations, "UTC", ...Array.from(e.zone.options, option => option.value)]) {
+    if (value !== "local") registerWorldZone(value);
+  }
+  const query = new URLSearchParams(location.search);
+  const requestedDate = query.get("compare");
+  if (requestedDate && registerWorldZone(query.get("from"))) {
+    const requestedCities = [...new Set((query.get("cities") || "").split(",").slice(0, maxWorldCities))].filter(registerWorldZone);
+    if (requestedCities.length) destinations = requestedCities;
+    world.source.value = query.get("from");
+    world.date.value = requestedDate;
+  } else {
+    world.source.value = "local";
+    world.date.value = wallTime(parts(new Date(), deviceZone()));
+  }
+  world.target.value = "UTC";
+  world.add.onclick = () => {
+    const value = world.target.value;
+    if (!value || destinations.length >= maxWorldCities) return;
+    if (destinations.includes(value)) {
+      world.status.textContent = translate("この都市は追加済みです。", "This city is already selected.");
+      return;
+    }
+    destinations.push(value);
+    renderWorld();
+  };
+  world.source.onchange = world.date.oninput = renderWorld;
+  world.copy.onclick = () => copyWorldText(world.output.value);
+  world.share.onclick = () => copyWorldText(world.link.value);
+  world.txt.onclick = () => {
+    const url = URL.createObjectURL(new Blob(["\uFEFF", world.output.value.replaceAll("\n", "\r\n") + "\r\n"], { type: "text/plain;charset=utf-8" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "world-times.txt";
+    anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+}
+
+populateZones();load();setupWorld();render();applyLang();setInterval(update,1000);window.addEventListener("beforeinstallprompt",x=>{x.preventDefault();prompt=x;e.install.classList.remove("hidden")});e.install.onclick=async()=>{if(!prompt)return;prompt.prompt();await prompt.userChoice;prompt=null;e.install.classList.add("hidden")}})();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script></body></html>
 
