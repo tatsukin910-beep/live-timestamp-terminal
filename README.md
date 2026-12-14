@@ -38,6 +38,13 @@ python -m http.server 8080
 
 `main`へのpushでGitHub ActionsがGitHub Pagesへデプロイします。Settings → Pages → SourceはGitHub Actionsにしてください。
 
+## Google Search Console
+
+- 対象: [公開トップページ](https://tatsukin910-beep.github.io/live-timestamp-terminal/)
+- 所有権確認: 完了（HTMLファイル方式）
+- URL検査: 合格
+- Google インデックス: 登録済み（サイト管理者による確認）
+
 ## License
 
 MIT
