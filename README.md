@@ -2,6 +2,26 @@
 
 タイムゾーン・日時フォーマットを選べる、オフライン対応のタイムスタンプツールです。
 
+## タイムスタンプの使い方 / Timestamp guide
+
+無料で使えるタイムスタンプツールです。現在時刻や入力した日時をJST・UTC・世界各地のタイムゾーンで確認し、時刻記録、開発ログ、研究メモなどにコピーできます。
+
+1. タイムゾーンと表示形式を選びます。
+2. 現在時刻をコピーするか、日時を入力して世界各地の時刻に変換します。
+3. 結果をテキストとしてコピーしたり、TXTで保存したり、共有URLを作成したりできます。
+
+**キーボード操作:** `C`で現在時刻をコピー、`B`で複数形式を一括コピー、`Ctrl + Enter`で日時を変換します。`Esc`でコピー履歴を消去します。
+
+**無料で使えますか？** はい。ブラウザーで無料で利用できます。インストール対応ブラウザーではPWAとして追加でき、TXT保存やコピーも利用できます。
+
+### Timestamp guide (English)
+
+This free timestamp tool shows the current time or a date you enter in JST, UTC, and time zones around the world. Copy results for timestamp records, development logs, and research notes.
+
+Choose a time zone and format, then copy the live time or convert an entered date across cities. Copy the results as text, save them as a TXT file, or share a URL.
+
+**Keyboard:** Press `C` to copy the current time, `B` to copy all formats, or `Ctrl + Enter` to convert a date. Press `Esc` to clear copy history.
+
 公開ページ: https://tatsukin910-beep.github.io/live-timestamp-terminal/
 
 ## こんなときに便利 / Use cases
