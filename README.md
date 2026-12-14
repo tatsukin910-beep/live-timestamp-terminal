@@ -14,12 +14,17 @@
 - 指定日時の変換、URLパラメータによる設定共有
 - PWAインストール、Service Workerによるオフライン利用
 - キーボード: `C` コピー、`B` 一括、`Esc` 全消去、`Ctrl + Enter` 変換、`?` ヘルプ
+- UI言語切替: 日本語 / English。言語設定はURL共有とLocal Storageに保存
 
 ## URL共有
 
 現在の設定は `format`、`prefix`、`zone`、`theme` としてURLに保存できます。
 
 例: `?format=iso&prefix=deploy&zone=UTC&theme=dark`
+
+## Language / 言語
+
+画面右上の言語セレクターから日本語とEnglishを切り替えられます。共有URLには `lang=ja` または `lang=en` が含まれます。
 
 ## ローカル確認
 
