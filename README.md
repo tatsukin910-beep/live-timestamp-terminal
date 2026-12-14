@@ -4,6 +4,16 @@
 
 公開ページ: https://tatsukin910-beep.github.io/live-timestamp-terminal/
 
+## こんなときに便利 / Use cases
+
+- **海外チームとの会議調整** — 東京・ロンドン・ニューヨークなど複数都市の時刻を並べて確認し、同じ結果を共有できます。
+- **開発ログや研究メモ** — ISO 8601またはUnix秒のタイムスタンプをコピーして、記録やデバッグに使えます。
+- **移動中やネットワークのない場所** — インストール後はオフラインでも時計と保存済み機能を利用できます。
+
+- **Schedule across time zones** — Compare Tokyo, London, New York, and other cities, then share the same conversion.
+- **Logs and research notes** — Copy ISO 8601 or Unix timestamps for debugging and records.
+- **Travel and offline use** — Install the app for quick access when connectivity is limited.
+
 ## 機能
 
 - スマホ／PCレスポンシブUI、ライト／ダーク／端末設定テーマ
